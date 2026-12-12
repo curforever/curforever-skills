@@ -6,6 +6,19 @@
 
 40 个可单独安装的技能，按六个主题分组。现有安装路径保持稳定；每个技能只携带可复用的说明、脚本和参考资料。
 
+## 项目交接
+
+[四个技能的使用与验证 / Project workflows](docs/project-workflows.md) · [English guide](README.en.md)
+
+| 要做的事 | 使用方式 |
+| --- | --- |
+| 首次建立文档 | 明确调用 $project-init，先核实范围 |
+| 接手任务 | 只要求恢复时先简报，给出具体任务则继续 |
+| 收尾 | 每个方向保留最近三次有效更新和全部待办 |
+| 调整项目边界 | 明确调用 $project-refactor，先做映射并准备回退 |
+
+README 按用途保留。项目规则、进度与公开使用说明分别维护。Claude 用户请先阅读[手动触发设置](docs/project-workflows.md#安装与触发)。
+
 ## 从任务选择技能
 
 | 你想完成的事 | 建议入口 |
@@ -63,7 +76,7 @@
 | --- | --- | --- |
 | [ai-news-local](skills/learning/ai-news-local/) | 核实 AI 资讯并生成本地日报，保留延伸问答 | `skills/learning/ai-news-local` |
 | [ai-news-qa](skills/learning/ai-news-qa/) | 按主题整理指定日期日报的本地延伸问答 | `skills/learning/ai-news-qa` |
-| [read-coach](skills/learning/read-coach/) | 评估学习材料并通过问答帮助掌握内容 | `skills/learning/read-coach` |
+| [read-coach](skills/learning/read-coach/) | 评估阅读材料并通过问答练习，保护输入原文 | `skills/learning/read-coach` |
 | [training-apply](skills/learning/training-apply/) | 从已授权学习资料中提取方法并应用到实际问题 | `skills/learning/training-apply` |
 
 ### 生产力
@@ -83,12 +96,12 @@
 | --- | --- | --- |
 | [handoff](skills/project-management/handoff/) | 生成可供下一会话接手的精简交接文档 | `skills/project-management/handoff` |
 | [multi-agent-cowork](skills/project-management/multi-agent-cowork/) | 通过本地任务记录协调跨 Agent 接力 | `skills/project-management/multi-agent-cowork` |
-| [project-close](skills/project-management/project-close/) | 创建项目交接或轻量检查点 | `skills/project-management/project-close` |
-| [project-init](skills/project-management/project-init/) | 初始化或同步项目连续性文档 | `skills/project-management/project-init` |
+| [project-close](skills/project-management/project-close/) | 分方向整理进度，保留全部未完成事项 | `skills/project-management/project-close` |
+| [project-init](skills/project-management/project-init/) | 显式调用时确认项目边界并初始化交接文档 | `skills/project-management/project-init` |
 | [project-knowledge](skills/project-management/project-knowledge/) | 检索、沉淀并修订当前项目的可复用知识 | `skills/project-management/project-knowledge` |
 | [project-lessons](skills/project-management/project-lessons/) | 记录真实错误与修复证据，按需复用经验 | `skills/project-management/project-lessons` |
-| [project-refactor](skills/project-management/project-refactor/) | 结构调整后同步项目文档引用 | `skills/project-management/project-refactor` |
-| [project-resume](skills/project-management/project-resume/) | 为接手项目生成只读上下文简报 | `skills/project-management/project-resume` |
+| [project-refactor](skills/project-management/project-refactor/) | 显式调用时重组目录并修复引用 | `skills/project-management/project-refactor` |
+| [project-resume](skills/project-management/project-resume/) | 恢复所属项目，按指令简报或接着执行 | `skills/project-management/project-resume` |
 
 ### 沟通与写作
 

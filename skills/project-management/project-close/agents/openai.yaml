@@ -1,4 +1,4 @@
 interface:
-  display_name: "Project Close"
-  short_description: "Checkpoint and preserve project state for handoff"
-  default_prompt: "Use $project-close to save and hand off the current project state."
+  display_name: "项目收尾"
+  short_description: "分方向整理有效进展、阻塞与下一步，保留跨项目需要的索引"
+  default_prompt: "请用 $project-close 整理本轮进展，保留所有未完成事项并核对父级入口。"

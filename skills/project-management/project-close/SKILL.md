@@ -1,45 +1,23 @@
 ---
 name: project-close
-description: Save a complete project handoff or a lightweight automatic checkpoint in the current local project. Use when the user asks to close, hand off, save progress, switch agent/model/platform, or when an imminent context or session transition risks losing work.
-license: MIT
+description: "明确收尾或保存项目进度时整理交接。允许写入且已到重要里程碑或准备切换会话时可轻量记录。普通话题切换、仅聊天总结、只读任务不写入。"
 ---
 
 # Project Close
 
-Preserve current-project continuity with an explicit close or a low-cost automatic checkpoint. Work only inside the current local project root.
+Read [the continuity protocol](references/protocol.md). Resolve each owner independently. For a chat-only summary or read-only assignment, stay in chat. Do not use this skill to initialize missing project documentation.
 
-## Respect the project protocol
+## Closeout level
 
-Use `AGENTS.md` as the sole editable instruction source and require `CLAUDE.md` to be its symbolic link. Update `README.md`, `PROGRESS.md`, `DECISIONS.md`, and `knowledge/` only for their defined purposes. Keep project `knowledge/` completely separate from any cross-project `knowledge-base` system.
+- Explicit close. Reconcile the latest records with the work actually done. Apply the three-update rule per affected direction, with open work and active decisions outside this limit. Consolidate useful history and verification dates. Leave unaffected directions intact.
+- Lightweight checkpoint. When file writes are allowed, a substantial milestone or imminent session handoff may justify one concise update to an existing handoff. Record the outcome, verification, open issues and next action. An ordinary topic switch is insufficient. Do not reorganize history on a checkpoint or promise automatic backups.
 
-## Collect evidence
+## Write to the owner and index the parent
 
-Use current-conversation commitments, user corrections, actions taken, tool outputs, changed files, validations, and current project documents. Do not turn a guess into a recorded fact. Flag unsupported conclusions as `待验证`.
+Write full details only at the owner. The parent retains the child name, responsibility and link. Include only active issues or decisions affecting other work. Clear resolved notices. Without an independent child, label the task in the nearest responsible parent's existing record. Keep unchanged indexes intact.
 
-Before writing likely sensitive material, briefly state the risk and target location; proceed only if the user explicitly asks.
+For multi-project chats, update each actual project separately. The workspace receives only actual workspace work. Unknown ownership is not a reason to dump the handoff at the workspace root; resolve the ambiguity or leave a clearly identified chat checkpoint until it can be resolved.
 
-## Explicit close
+Before writing, reread and merge only the current direction. Preserve concurrent changes. If no fact or necessary index changed, skip the write. Record lasting decisions or reusable knowledge only as needed. Closing does not authorize application edits, client installation, Git commits, uploads or publishing.
 
-When explicitly invoked:
-
-1. Update `PROGRESS.md` directly with the current phase and workstream; detailed work completed; changed files; commands and results; verified outcomes; incomplete work and reasons; blockers; next actions; and important project conventions.
-2. Preserve older progress as compact `- YYYY-MM-DD（周X）：摘要。` history entries in the project timezone, defaulting to `Asia/Shanghai`.
-3. Add a `DECISIONS.md` entry only for a stable choice that affects future work. Include date, context, choice, rationale, alternatives, impact, source, status, review date, and review trigger.
-4. Add to `knowledge/` only reusable, project-specific material that should not remain in working context. Update `knowledge/INDEX.md` in the same pass.
-5. Update `AGENTS.md` only when stable background, boundaries, entry points, or navigation have changed. Keep procedural and transient content out of it.
-
-## Automatic lightweight checkpoint
-
-When a session is likely to end, compact, change model/platform, or otherwise lose continuity, run a best-effort checkpoint without asking first. Keep it cheap: append only a terse outline to `PROGRESS.md` containing current goal, key actions, key result, changed files, open item, and next action. Do not reread deeply, compact history, run broad validation, or write long knowledge notes.
-
-Do not promise this catches crashes, forced interruption, or platform events that are not visible to the agent. An explicit close supersedes and expands prior lightweight checkpoints.
-
-## Resolve autonomously by default
-
-Make low-risk path fixes, index updates, date normalization, clear duplicate consolidation, and temporary-record compression yourself, then mention them in the final compact list.
-
-Stop for a serious conflict only: credible sources disagree on a key fact, data definition, goal, or formal decision; an irreversible overwrite/deletion is needed; a path has multiple plausible targets; an action affects privacy, permissions, publication, or an external system; or project knowledge could be mixed with cross-project knowledge. State the conflicting locations, claims, impact, and recommended resolution.
-
-## Finish
-
-Lightly verify that the progress handoff fields are present, new knowledge is indexed, and no independent `CLAUDE.md` body was created. Return only a compact change list and unresolved serious risks.
+Run targeted checks for the owning files, parent index and relevant links. Report changed records, validation and any specific unresolved exception; do not turn unrelated compatibility gaps into a full stop.

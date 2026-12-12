@@ -111,25 +111,25 @@
       "source": "project-close",
       "category": "project-management",
       "target": "project-close",
-      "summary": "创建项目交接或轻量检查点"
+      "summary": "分方向整理进度，保留全部未完成事项"
     },
     {
       "source": "project-init",
       "category": "project-management",
       "target": "project-init",
-      "summary": "初始化或同步项目连续性文档"
+      "summary": "显式调用时确认项目边界并初始化交接文档"
     },
     {
       "source": "project-refactor",
       "category": "project-management",
       "target": "project-refactor",
-      "summary": "结构调整后同步项目文档引用"
+      "summary": "显式调用时重组目录并修复引用"
     },
     {
       "source": "project-resume",
       "category": "project-management",
       "target": "project-resume",
-      "summary": "为接手项目生成只读上下文简报"
+      "summary": "恢复所属项目，按指令简报或接着执行"
     },
     {
       "source": "prompt-architect",
@@ -141,7 +141,7 @@
       "source": "read-coach",
       "category": "learning",
       "target": "read-coach",
-      "summary": "评估学习材料并通过问答帮助掌握内容",
+      "summary": "评估阅读材料并通过问答练习，保护输入原文",
       "initialPublish": false
     },
     {

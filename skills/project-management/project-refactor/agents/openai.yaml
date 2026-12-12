@@ -1,4 +1,7 @@
 interface:
-  display_name: "Project Refactor"
-  short_description: "Synchronize project documents after structural changes"
-  default_prompt: "Use $project-refactor to sync project docs after I moved or renamed files."
+  display_name: "项目重构同步"
+  short_description: "显式调用后校正目录与文档归属，逐批核验路径、链接及回退办法"
+  default_prompt: "请用 $project-refactor 检查这份目录调整方案，先只列出归属、引用和冲突，暂不移动。"
+
+policy:
+  allow_implicit_invocation: false

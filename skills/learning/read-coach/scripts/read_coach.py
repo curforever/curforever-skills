@@ -124,6 +124,17 @@ def build_report(title: str, source_label: str) -> str:
     return "\n".join(parts)
 
 
+def check_distinct_output(report: Path, source: Path | None) -> None:
+    """Reject any output that aliases input, even through links or case folding."""
+    if source is None:
+        return
+    try:
+        if report.resolve() == source.resolve() or (report.exists() and report.samefile(source)):
+            fail("报告不能与原文或待追加内容指向同一文件。")
+    except (OSError, RuntimeError) as exc:
+        fail(f"无法核对报告路径：{exc}")
+
+
 def init_report(args: argparse.Namespace) -> None:
     source = Path(args.source).expanduser().resolve() if args.source else None
     if source:
@@ -147,6 +158,7 @@ def init_report(args: argparse.Namespace) -> None:
             report = timestamped_path(report)
     try:
         report.parent.mkdir(parents=True, exist_ok=True)
+        check_distinct_output(report, source)
         report.write_text(build_report(title, source_label), encoding="utf-8")
     except OSError as exc:
         fail(f"无法创建报告：{exc}")
@@ -157,7 +169,9 @@ def append_section(args: argparse.Namespace) -> None:
     report = Path(args.report).expanduser().resolve()
     if args.section not in SECTION_KEYS:
         fail(f"未知章节：{args.section}")
-    content = read_text(Path(args.content_file).expanduser().resolve()).strip()
+    input_path = Path(args.content_file).expanduser().resolve()
+    check_distinct_output(report, input_path)
+    content = read_text(input_path).strip()
     if not content:
         fail("追加内容为空。")
     report_text = read_text(report)

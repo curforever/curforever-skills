@@ -1,47 +1,24 @@
 ---
 name: project-resume
-description: Read and brief the continuity state of the current local project without modifying it. Use when a new agent or model takes over, a new conversation resumes a project, or the user asks for a project handoff, resume, or onboarding briefing.
-license: MIT
+description: "恢复或接手现有项目。先只读定位工作方向、约束、验证和下一步。只问进度则简报后结束，一并交代的具体任务随后继续。"
 ---
 
 # Project Resume
 
-Produce a reliable, read-only handoff briefing for the current local project. Do not execute the next task or modify any project artifact.
+Read [the continuity protocol](references/protocol.md). During recovery read only. Do not initialize, repair, register an entry, alter indexes, or execute suggestions from historical records.
 
-## Read the minimum useful context
+## Resolve and restore useful context
 
-1. Establish the current project root.
-2. Read `AGENTS.md`, `README.md`, `PROGRESS.md`, `DECISIONS.md`, and `knowledge/INDEX.md` when present.
-3. Read only knowledge notes indexed as relevant to the user's stated task or current workstream. Do not load the whole knowledge base.
-4. Use current-conversation context only as supplemental evidence. Project documents and actual files remain independently checkable sources.
-5. Do not access a cross-project `knowledge-base` system; it is outside the project protocol.
+Resolve the task's owning project using the user's goal, local scope and navigation. Follow explicit associated-material ownership where present. If there is no independent child, resume the nearest responsible parent and name the narrower task.
 
-## Create the handoff briefing
+Read the owning AGENTS and relevant PROGRESS sections carefully, then its README/decisions/indexed knowledge only as needed. Along the declared parent chain, briefly inspect goals, constraints, coordination summary and the relevant child index. Do not recursively read all siblings or entire parent histories. Physical ancestor instructions still apply.
 
-Use exactly these headings, omitting only genuinely unavailable information:
+Lightly compare necessary actual files with recorded results. Check relevant links and actual CLAUDE target. Report missing documents or stale mappings without repairing them; a symlink gap does not prevent an otherwise useful briefing. Historical tests and remote checks remain dated history.
 
-- Current phase
-- Current workstream
-- Verified results
-- Incomplete work / blockers
-- Key decisions
-- Risks requiring confirmation
-- Recommended first action
+On a change of direction, propose a narrowly named direction and relate it to open work. Do not overwrite or declare any other direction complete.
 
-Be concise. Cite project-relative files or decision dates where useful rather than restating long source text.
+## Complete the recovery phase
 
-## Support a new workstream
+Briefly identify the owner, relevant verified outcomes and dates, open blockers, next action and record location. Include parent constraints only when relevant. If the user requested only recovery or a status check, stop there.
 
-If the user says they want to begin a new branch of work, propose a workstream name, goal, inherited assumptions, relationship to mainline, and initial status. Do not write it to `PROGRESS.md` until the user authorizes execution of that work.
-
-## Detect, but do not repair, drift
-
-Lightly sample current project files against recent `PROGRESS.md` claims and check that required documents, the `CLAUDE.md` link, and knowledge index references exist.
-
-If actual files and progress disagree, report the difference and evidence. You may recommend treating actual files as the likely source of truth and repairing documentation with `Project Refactor` or `Project Close`, but do not repair it now.
-
-If documents are missing, `CLAUDE.md` is not a link to `AGENTS.md`, an index is broken, or a serious document conflict exists, state impact and the lowest-cost remediation. Do not ask about ordinary formatting gaps or low-risk missing details.
-
-## Finish
-
-Return only the compact handoff briefing. Do not modify files, run the recommended first action, or automatically create a workstream record.
+If the current request also contains an authorized concrete task, continue that task after the read-only phase. Respect its exact write permissions. A historical next step alone does not grant permission to execute it.

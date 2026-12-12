@@ -1,37 +1,22 @@
 ---
 name: project-refactor
-description: Synchronize continuity documents after the user has renamed, moved, merged, or reorganized files and directories in the current local project. Use when the user reports a structural change and asks to update project documentation or references.
-license: MIT
+description: "仅在用户明确调用 $project-refactor 梳理目录、项目归属和交接引用时使用。讨论方案、普通代码重构、缺失链接都不触发搬迁。"
 ---
 
 # Project Refactor
 
-Reconcile project documentation after a user-reported structural change. Work only inside the current local project root and preserve historical traceability.
+Proceed only when the user deliberately invokes $project-refactor or selects this skill explicitly. An explicit client slash command also qualifies. A mention, design discussion or ordinary code change is insufficient. Read [the continuity protocol](references/protocol.md). Distinguish inspection from permission to move. For a review-only request, present the map and stop before any write.
 
-## Gather the change boundary
+## Map the affected ownership
 
-Use the user's description of renamed, moved, merged, or restructured paths as the primary scope. Inspect only the affected current paths and their references in `AGENTS.md`, `README.md`, `PROGRESS.md`, `DECISIONS.md`, `knowledge/INDEX.md`, and relevant knowledge notes.
+Record old/new paths or governance roots and the user's intent. An ownership change may move the handoff into a child while keeping the application and original materials physically unchanged. Resolve the affected child and parent chain, reading detailed child context and brief parent context.
 
-If the user provides incomplete but safely inferable old-to-new mappings, infer them from direct filesystem evidence. Do not expand to unrelated broad scans.
+Inspect affected AGENTS, PROGRESS, optional README, Claude links, decisions, indexes and the minimal necessary topics. Confirm real paths, junctions, Git roots, active edits, ownership cycles and destination collisions. If a move is already complete and correct, verify and leave it untouched.
 
-## Update clear references
+## Apply clear mappings
 
-For each clear, one-to-one low-risk mapping:
+For authorized moves, preserve originals and working changes with a reversible map and checksums. Update the relevant scope declarations, progress destinations, indexes, scripts and shortcuts within the requested scope. Validate each batch before starting the next. Keep existing compatibility links unless explicitly retired.
 
-1. Update navigation, path references, commands, indexes, progress descriptions, and decision links that would otherwise mislead a future agent or reader.
-2. Preserve history where the old path matters. Add `原路径 → 新路径` and the date in the relevant historical record rather than rewriting past events as if the old path never existed.
-3. Keep `AGENTS.md` concise and update it only where stable routes, entry points, or project navigation changed.
-4. Keep `README.md` appropriate for colleagues and potential public readers.
-5. Do not alter unrelated content or create additional permanent root documents.
+Reread before each write; merge concurrent changes instead of restoring a stale snapshot. Handle clear one-to-one moves and links within existing authorization. Isolate only materially ambiguous mappings, distinct destination content, irreversible overwrite/deletion or new sensitive/external effects; continue independent approved work.
 
-## Decide autonomously unless risk is material
-
-Automatically resolve clear references, index repairs, date normalization, and duplicate path mentions. Ask the user only if there are multiple credible targets, changed file meaning, possible overwrite/loss, potentially broken external/public links, a conflict in key facts/decisions, or a risk of mixing project and cross-project knowledge.
-
-## Check lightly
-
-Confirm only that referenced new paths exist, old references within the affected documentation were handled, and knowledge-index links still resolve. Do not perform an unrelated repository scan.
-
-## Finish
-
-Return a compact list of the reported structural change, documents updated, preserved old-to-new mappings, and any unresolved serious ambiguity.
+Check actual paths, Git state, direction links, parent chains, prior references and symlink targets. Test affected entry points when authorized. If reverting, preserve edits made since the snapshot. Report changes, verified outcomes, historical mappings and remaining exceptions. No implicit remote or destructive actions.

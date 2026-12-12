@@ -78,7 +78,8 @@ function Test-ReleaseText([string]$Text, [string]$RelativePath, $Rules) {
         @{ Pattern = '(?i)/home/[a-z0-9_.-]+(?=/|$)'; Reason = 'a Unix user-home path' },
         @{ Pattern = '(?i)[A-Z]:\\Users\\[^\\\s]+'; Reason = 'a Windows user-home path' },
         @{ Pattern = '(?i)\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b'; Reason = 'an email address' },
-        @{ Pattern = '(?i)\b(api[_ -]?key|secret|token|password)\s*[:=]\s*["''][^"'']{8,}["'']'; Reason = 'a credential-like assignment' }
+        @{ Pattern = '(?i)\b(?!(?<=[?&])(?:api[_ -]?key|secret|token|password)\s*=\s*["'']\s*\+)(api[_ -]?key|secret|token|password)\s*[:=]\s*["''][^"'']{8,}["'']'; Reason = 'a credential-like assignment' },
+        @{ Pattern = '(?i)[?&](api[_-]?key|secret|token|password)=[a-z0-9._~-]{8,}'; Reason = 'a literal credential in a URL' }
     )
     foreach ($forbidden in @($Rules.forbiddenPatterns)) {
         if ($forbidden) {

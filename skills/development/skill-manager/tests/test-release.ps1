@@ -42,6 +42,17 @@ try {
     $blocked = $false
     try { Test-ReleaseText 'private-fixture-value' 'example.md' $rules } catch { $blocked = $true }
     Assert-True $blocked 'Configured forbidden value was accepted'
+
+    # A URL string ending in the parameter name is not a credential literal.
+    $dynamicQuery = "fetch('/local" + "?token=' + encodeURIComponent(TOKEN) + '&view=1')"
+    Test-ReleaseText $dynamicQuery 'sample.js' $rules
+    $fixtureValue = 'sample' + '01234567'
+    foreach ($item in @(('token = "' + $fixtureValue + '"'), ('/local?token=' + $fixtureValue), ('/local?token="' + $fixtureValue + '"'))) {
+        $blocked = $false
+        try { Test-ReleaseText $item 'example.js' $rules } catch { $blocked = $true }
+        Assert-True $blocked 'A literal credential-like value was accepted'
+    }
+
     $blocked = $false
     $sampleHome = '/' + 'Users' + '/example-user/material.md'
     try { Test-ReleaseText $sampleHome 'example.md' $rules } catch { $blocked = $true }

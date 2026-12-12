@@ -82,5 +82,58 @@ class ReadCoachScriptTests(unittest.TestCase):
             self.assertIn("报告已存在", second.stderr)
 
 
+    def test_overwrite_preserves_input_and_aliases(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "source.md"
+            source.write_bytes(b"# source\nkeep")
+            original = source.read_bytes()
+            (root / "sub").mkdir()
+            for name in [source, root / "sub" / ".." / "source.md"]:
+                proc = run_script("init", "--source", str(source), "--report", str(name),
+                                  "--mode", "overwrite", cwd=root)
+                self.assertNotEqual(proc.returncode, 0)
+                self.assertEqual(source.read_bytes(), original)
+            report = root / "different.md"
+            report.write_bytes(b"old")
+            proc = run_script("init", "--source", str(source), "--report", str(report),
+                              "--mode", "overwrite", cwd=root)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertNotEqual(report.read_bytes(), b"old")
+            self.assertEqual(source.read_bytes(), original)
+
+    def test_hardlink_preserves_input(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "in.md"
+            source.write_bytes(b"original")
+            name = root / "alias.md"
+            try:
+                name.hardlink_to(source)
+            except (OSError, AttributeError):
+                self.skipTest("No local hard links")
+            proc = run_script("init", "--source", str(source), "--report", str(name),
+                              "--mode", "overwrite", cwd=root)
+            self.assertNotEqual(proc.returncode, 0)
+            self.assertEqual(source.read_bytes(), b"original")
+
+    def test_append_preserves_input(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "guide.md"
+            source.write_text("# test", encoding="utf-8")
+            report = root / "report.md"
+            result = run_script("init", "--source", str(source), "--report", str(report), cwd=root)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            saved = report.read_bytes()
+            import re
+            key = re.search(rb"<!-- read-coach:([A-Za-z0-9_-]+) -->", saved).group(1).decode("ascii")
+            result = run_script("append", "--report", str(report), "--section", key,
+                                "--content-file", str(report), cwd=root)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("同一文件", result.stderr)
+            self.assertEqual(report.read_bytes(), saved)
+
+
 if __name__ == "__main__":
     unittest.main()

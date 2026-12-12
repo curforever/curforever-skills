@@ -1,4 +1,7 @@
 interface:
-  display_name: "Project Init"
-  short_description: "Initialize or migrate project continuity documents"
-  default_prompt: "Use $project-init to initialize this local project."
+  display_name: "项目初始化"
+  short_description: "显式调用后按项目职责建立必要交接文档，保留已有的轻量结构"
+  default_prompt: "请用 $project-init 核对当前工作的归属，在确认的项目范围内初始化必要的交接文档。"
+
+policy:
+  allow_implicit_invocation: false

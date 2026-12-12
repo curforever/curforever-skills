@@ -1,4 +1,4 @@
 interface:
-  display_name: "Project Resume"
-  short_description: "Read-only project handoff and continuity briefing"
-  default_prompt: "Use $project-resume to brief me before I continue this project."
+  display_name: "项目恢复"
+  short_description: "只读找回项目进度和验证依据，按本次指令决定是否继续具体任务"
+  default_prompt: "请用 $project-resume 恢复当前项目，只简报已验证进展、阻塞和下一步。"
