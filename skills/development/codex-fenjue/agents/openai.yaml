@@ -1,0 +1,6 @@
+interface:
+  display_name: "Codex焚诀"
+  short_description: "仅在点名时按当前进度选用技巧，明确范围、及时纠偏或验证交付结果"
+
+policy:
+  allow_implicit_invocation: false

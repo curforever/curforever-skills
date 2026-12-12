@@ -1,0 +1,4 @@
+interface:
+  display_name: "装修速查"
+  short_description: "从装修视频提取选购与验收要点，去重并维护飞书装修清单"
+  default_prompt: "用 $renovation-notes 记装修，把这条 B 站视频中的新要点整理到装修清单。"

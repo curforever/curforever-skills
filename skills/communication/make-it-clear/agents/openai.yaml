@@ -1,0 +1,6 @@
+interface:
+  display_name: "一读即明"
+  short_description: "先给结论，补足读者理解所需的背景，让回复、汇报和文案简明且能独立读懂"
+
+policy:
+  allow_implicit_invocation: false

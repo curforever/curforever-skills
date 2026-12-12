@@ -287,6 +287,30 @@
       "category": "writing",
       "target": "everyday-mechanisms",
       "summary": "从日常疑问写短故事，解释机制、处境差异与隐性代价"
+    },
+    {
+      "source": "make-it-clear",
+      "category": "communication",
+      "target": "make-it-clear",
+      "summary": "让回复、汇报和操作说明脱离原对话也能读懂"
+    },
+    {
+      "source": "social-scout",
+      "category": "productivity",
+      "target": "social-scout",
+      "summary": "交叉核对公开评价，区分独立体验、推广和反例"
+    },
+    {
+      "source": "renovation-notes",
+      "category": "productivity",
+      "target": "renovation-notes",
+      "summary": "从装修视频提炼选购、施工和验收要点，去重后维护清单"
+    },
+    {
+      "source": "codex-fenjue",
+      "category": "development",
+      "target": "codex-fenjue",
+      "summary": "按任务进度明确范围、纠正方向、审查改动和核验交付"
     }
   ]
 }

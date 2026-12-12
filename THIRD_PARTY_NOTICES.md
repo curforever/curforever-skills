@@ -20,3 +20,7 @@ Third-party skills keep their upstream license files. The repository-level MIT l
 | frontend-design | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 |
 
 Humanizer ([blader/humanizer](https://github.com/blader/humanizer), MIT) retains its package license and attribution. Third-party JavaScript bundled with the interface toolkit retains its embedded license notices.
+
+## Acknowledgments
+
+The workflow in `codex-fenjue` was inspired by JavaGuide 小G’s article 《Codex 新版焚决来啦！》. The article is not bundled with the skill.

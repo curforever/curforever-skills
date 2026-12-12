@@ -1,0 +1,6 @@
+interface:
+  display_name: "口碑调研"
+  short_description: "跨平台核对真实消费体验、识别推广和争议，给出简明的推荐与避雷建议"
+  default_prompt: "请用 $social-scout 调研我的生活消费问题，核对独立口碑、差评与推广嫌疑后给出简短建议。"
+policy:
+  allow_implicit_invocation: false
